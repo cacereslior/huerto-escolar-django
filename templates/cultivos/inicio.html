@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+  <section class="portada">
+    <p class="subtitulo">Registro de siembras</p>
+    <h1>Huerto escolar</h1>
+    <p>Registra qué sembraste, cuándo lo hiciste y cómo cuidas cada cultivo.</p>
+    {% if user.is_authenticated %}
+      <a class="accion" href="{% url 'cultivos:lista' %}">Ver mis cultivos</a>
+    {% else %}
+      <a class="accion" href="{% url 'registro' %}">Crear una cuenta</a>
+    {% endif %}
+  </section>
+{% endblock %}

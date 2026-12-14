@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ cultivo.nombre }}{% endblock %}
+{% block contenido %}
+  <h1>{{ cultivo.nombre }}</h1>
+  <p>Fecha de siembra: <time datetime="{{ cultivo.fecha_siembra|date:'Y-m-d' }}">{{ cultivo.fecha_siembra|date:'d/m/Y' }}</time></p>
+  <p>Especie: {{ cultivo.especie|default:'Sin especificar' }}</p>
+  {% if cultivo.notas %}
+    {{ cultivo.notas|linebreaks }}
+  {% endif %}
+  <p><a href="{% url 'cultivos:lista' %}">Volver a mis cultivos</a></p>
+{% endblock %}

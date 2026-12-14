@@ -1,0 +1,7 @@
+body { margin: 0 auto; padding: 1.5rem; max-width: 42rem; font: 1rem/1.55 system-ui, sans-serif; color: #20382a; background: #f8faf5; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; border-bottom: 1px solid #b7c7b4; padding-bottom: 1rem; }
+nav form { margin: 0; }
+a { color: #185b37; }
+button { background: #185b37; color: white; border: 0; border-radius: .25rem; padding: .5rem .8rem; font: inherit; cursor: pointer; }
+input, textarea { display: block; box-sizing: border-box; max-width: 100%; padding: .4rem; font: inherit; }
+.errorlist { color: #8b1c1c; }

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block titulo %}Mis cultivos{% endblock %}
+{% block contenido %}
+  <h1>Mis cultivos</h1>
+  <p><a href="{% url 'cultivos:crear' %}">Crear cultivo</a></p>
+  {% if cultivos %}
+    <ul>
+      {% for cultivo in cultivos %}
+        <li><a href="{% url 'cultivos:detalle' cultivo.pk %}">{{ cultivo.nombre }}</a> · {{ cultivo.fecha_siembra|date:'d/m/Y' }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Todavía no tienes cultivos.</p>
+  {% endif %}
+{% endblock %}

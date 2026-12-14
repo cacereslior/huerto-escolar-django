@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block titulo %}Crear cultivo{% endblock %}
+{% block contenido %}
+  <h1>Crear cultivo</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar cultivo</button>
+  </form>
+  <p><a href="{% url 'cultivos:lista' %}">Volver a mis cultivos</a></p>
+{% endblock %}
