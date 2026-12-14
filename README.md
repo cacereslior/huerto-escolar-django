@@ -2,6 +2,8 @@
 
 Aplicación local en Django para registrar cuentas y gestionar cultivos. Cada cuenta puede crear cultivos y consultar su propio listado y los detalles correspondientes.
 
+La interfaz se adapta a móvil y escritorio. La portada usa una imagen generada para el proyecto y las pantallas de cuenta y cultivos comparten la misma navegación y estilo visual. Las tipografías se sirven desde el proyecto y sus licencias están en `static/fonts/`.
+
 ## Puesta en marcha
 
 Desde PowerShell, abre la carpeta que contiene `manage.py`. Usa Python 3.14 con Django 5.2.8 o una revisión posterior de la serie 5.2.
@@ -13,7 +15,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Abre `http://127.0.0.1:8000/`. En la portada, pulsa **Crear una cuenta** para comenzar. SQLite genera `db.sqlite3` al aplicar las migraciones. La configuración de Django está preparada para el laboratorio local.
+Abre `http://127.0.0.1:8000/`. En la portada, pulsa **Crear cuenta** para comenzar. SQLite genera `db.sqlite3` al aplicar las migraciones. La configuración de Django está preparada para el laboratorio local.
 
 ## Comprobaciones automatizadas
 

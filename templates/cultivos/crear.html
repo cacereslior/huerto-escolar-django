@@ -1,11 +1,18 @@
 {% extends 'base.html' %}
 {% block titulo %}Crear cultivo{% endblock %}
 {% block contenido %}
-  <h1>Crear cultivo</h1>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Guardar cultivo</button>
-  </form>
-  <p><a href="{% url 'cultivos:lista' %}">Volver a mis cultivos</a></p>
+  <a class="hu-back" href="{% url 'cultivos:lista' %}">Volver a mis cultivos</a>
+  <section class="hu-split hu-split--create" aria-labelledby="titulo-crear">
+    <div class="hu-split-art">
+      <div><h1 id="titulo-crear">Crear <em>cultivo.</em></h1><p>El nombre y la fecha son suficientes para empezar. Puedes agregar la especie y tus notas.</p></div>
+    </div>
+    <div class="hu-form-panel">
+      <form class="hu-form" method="post">
+        {% csrf_token %}
+        {% if form.errors %}<p class="hu-error-summary" role="alert">Revisa los campos indicados para guardar el cultivo.</p>{% endif %}
+        {{ form.as_p }}
+        <button class="hu-button" type="submit">Guardar cultivo</button>
+      </form>
+    </div>
+  </section>
 {% endblock %}

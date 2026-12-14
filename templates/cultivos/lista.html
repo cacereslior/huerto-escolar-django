@@ -1,15 +1,34 @@
 {% extends 'base.html' %}
 {% block titulo %}Mis cultivos{% endblock %}
 {% block contenido %}
-  <h1>Mis cultivos</h1>
-  <p><a href="{% url 'cultivos:crear' %}">Crear cultivo</a></p>
+  <section class="hu-page-head" aria-labelledby="titulo-lista">
+    <div>
+      <h1 id="titulo-lista">Mis <em>cultivos.</em></h1>
+      <p>Consulta tus siembras y las notas que guardaste para cada una.</p>
+    </div>
+    <a class="hu-button" href="{% url 'cultivos:crear' %}">Crear cultivo</a>
+  </section>
   {% if cultivos %}
-    <ul>
-      {% for cultivo in cultivos %}
-        <li><a href="{% url 'cultivos:detalle' cultivo.pk %}">{{ cultivo.nombre }}</a> · {{ cultivo.fecha_siembra|date:'d/m/Y' }}</li>
-      {% endfor %}
-    </ul>
+    <section class="hu-ledger" aria-label="Cultivos registrados">
+      <div class="hu-ledger-head"><h2>Registro de siembras</h2><span>{{ cultivos|length }} cultivo{{ cultivos|length|pluralize }}</span></div>
+      <ul class="hu-plant-list">
+        {% for cultivo in cultivos %}
+          <li>
+            <a class="hu-plant-row" href="{% url 'cultivos:detalle' cultivo.pk %}">
+              <span class="hu-plant-icon" aria-hidden="true"><span class="hu-mark"></span></span>
+              <span class="hu-plant-label"><strong>{{ cultivo.nombre }}</strong><small>{{ cultivo.especie|default:'Especie sin especificar' }}</small></span>
+              <time datetime="{{ cultivo.fecha_siembra|date:'Y-m-d' }}">{{ cultivo.fecha_siembra|date:'d M Y' }}</time>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
   {% else %}
-    <p>Todavía no tienes cultivos.</p>
+    <section class="hu-empty" aria-labelledby="vacio">
+      <span class="hu-plant-icon" aria-hidden="true"><span class="hu-mark"></span></span>
+      <h2 id="vacio">Todavía no tienes cultivos.</h2>
+      <p>Empieza con el nombre y la fecha de tu primera siembra.</p>
+      <a class="hu-button" href="{% url 'cultivos:crear' %}">Registrar mi primera siembra</a>
+    </section>
   {% endif %}
 {% endblock %}

@@ -1,10 +1,19 @@
 {% extends 'base.html' %}
 {% block titulo %}Crear cuenta{% endblock %}
 {% block contenido %}
-  <h1>Crear cuenta</h1>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Registrarme</button>
-  </form>
+  <section class="hu-split" aria-labelledby="titulo-registro">
+    <div class="hu-split-art">
+      <div><h2>Tu primera<br><em>siembra.</em></h2><p>Crea una cuenta para guardar tus cultivos en un espacio propio.</p></div>
+    </div>
+    <div class="hu-form-panel">
+      <h1 id="titulo-registro">Crear cuenta</h1>
+      <form class="hu-form" method="post">
+        {% csrf_token %}
+        {% if form.errors %}<p class="hu-error-summary" role="alert">Revisa los campos indicados para crear tu cuenta.</p>{% endif %}
+        {{ form.as_p }}
+        <button class="hu-button" type="submit">Registrarme</button>
+      </form>
+      <p class="hu-form-alt">¿Ya tienes cuenta? <a href="{% url 'login' %}">Iniciar sesión</a></p>
+    </div>
+  </section>
 {% endblock %}

@@ -1,11 +1,20 @@
 {% extends 'base.html' %}
 {% block titulo %}Iniciar sesión{% endblock %}
 {% block contenido %}
-  <h1>Iniciar sesión</h1>
-  <form method="post" action="{% url 'login' %}">
-    {% csrf_token %}
-    {{ form.as_p }}
-    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-    <button type="submit">Entrar</button>
-  </form>
+  <section class="hu-split" aria-labelledby="titulo-login">
+    <div class="hu-split-art">
+      <div><h2>Tu huerto<br><em>te espera.</em></h2><p>Vuelve a tus siembras y a las notas que guardaste.</p></div>
+    </div>
+    <div class="hu-form-panel">
+      <h1 id="titulo-login">Iniciar sesión</h1>
+      <form class="hu-form" method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% if form.errors %}<p class="hu-error-summary" role="alert">Revisa tus datos de acceso.</p>{% endif %}
+        {{ form.as_p }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="hu-button" type="submit">Entrar</button>
+      </form>
+      <p class="hu-form-alt">¿Primera vez? <a href="{% url 'registro' %}">Crear cuenta</a></p>
+    </div>
+  </section>
 {% endblock %}

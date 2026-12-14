@@ -1,11 +1,21 @@
 {% extends 'base.html' %}
 {% block titulo %}{{ cultivo.nombre }}{% endblock %}
 {% block contenido %}
-  <h1>{{ cultivo.nombre }}</h1>
-  <p>Fecha de siembra: <time datetime="{{ cultivo.fecha_siembra|date:'Y-m-d' }}">{{ cultivo.fecha_siembra|date:'d/m/Y' }}</time></p>
-  <p>Especie: {{ cultivo.especie|default:'Sin especificar' }}</p>
-  {% if cultivo.notas %}
-    {{ cultivo.notas|linebreaks }}
-  {% endif %}
-  <p><a href="{% url 'cultivos:lista' %}">Volver a mis cultivos</a></p>
+  <a class="hu-back" href="{% url 'cultivos:lista' %}">Volver a mis cultivos</a>
+  <article class="hu-detail">
+    <header class="hu-detail-top">
+      <span class="hu-plant-icon" aria-hidden="true"><span class="hu-mark"></span></span>
+      <h1>{{ cultivo.nombre }}</h1>
+    </header>
+    <div class="hu-detail-body">
+      <dl class="hu-meta">
+        <div><dt>Fecha de siembra</dt><dd><time datetime="{{ cultivo.fecha_siembra|date:'Y-m-d' }}">{{ cultivo.fecha_siembra|date:'j \d\e F \d\e Y' }}</time></dd></div>
+        <div><dt>Especie</dt><dd>{{ cultivo.especie|default:'Sin especificar' }}</dd></div>
+      </dl>
+      <section class="hu-notes" aria-labelledby="titulo-notas">
+        <h2 id="titulo-notas">Notas de cuidado</h2>
+        {% if cultivo.notas %}{{ cultivo.notas|linebreaks }}{% else %}<p>Aún no hay notas para este cultivo.</p>{% endif %}
+      </section>
+    </div>
+  </article>
 {% endblock %}
